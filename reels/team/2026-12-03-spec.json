@@ -1,0 +1,48 @@
+{
+ "hook": {
+  "text": "Bro, tere 5 lakh wale goal ka price tag badal gaya.",
+  "voice": "Bro, tere 5 lakh wale goal ka price tag badal gaya."
+ },
+ "items": [
+  {
+   "who": "future",
+   "text": "Tune goal ka price aaj ka likha hai na? ₹5 lakh?",
+   "voice": "Tune goal ka price aaj ka likha hai na? ₹5 lakh?"
+  },
+  {
+   "who": "me",
+   "text": "Haan, to?"
+  },
+  {
+   "who": "future",
+   "stat": {
+    "a_label": "AAJ KA PRICE",
+    "a_value": "₹5,00,000",
+    "b_label": "10 SAAL BAAD, SAME CHEEZ",
+    "b_to": 895424,
+    "b_prefix": "₹",
+    "note": "Example: har saal 6% price badhne maan kar. Forecast nahi, sirf maths."
+   },
+   "text": "",
+   "voice": "price"
+  },
+  {
+   "who": "me",
+   "text": "Wait, seriously?!"
+  },
+  {
+   "who": "future",
+   "text": "Seriously. Goal ke saath saal likh, aur saal mein ek baar price update kar.",
+   "voice": "Seriously. Goal ke saath saal likh, aur saal mein ek baar price update kar."
+  }
+ ],
+ "end": {
+  "text": "Tera sabse bada goal kaunsa hai? Comment kar. Aur us dost ko bhej jo bolta hai 'baad mein dekhte hain'.",
+  "button": "SAVE · SHARE · COMMENT",
+  "voice": "Tera sabse bada goal kaunsa hai? Comment kar. Aur us dost ko bhej jo bolta hai 'baad mein dekhte hain'."
+ },
+ "silent": true,
+ "typing": 0.35,
+ "gap": 0.1,
+ "bpm": 104
+}

@@ -20,6 +20,12 @@ mixc = lambda a, b, p: tuple(int(a[i] + (b[i] - a[i]) * p) for i in range(3))
 _d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
 
 
+def _inr(n):
+    n = int(n); s = str(abs(n)); h = s[-3:]; r = s[:-3]
+    while r: h = r[-2:] + "," + h; r = r[:-2]
+    return ("-" if n < 0 else "") + h
+
+
 def wrap(text, font, width):
     out, cur = [], ""
     for w in text.split():
@@ -114,7 +120,7 @@ def draw_chat(img, d, ev, items, t, total):
             ld.line([(cx, y + 190), (x0 + w - 44, y + 190)], fill=mixc(bg, fg, .4), width=2)
             ld.text((cx, y + 212), s["b_label"], font=PF(28, "SemiBold"), fill=mixc(bg, fg, .75))
             q = min(1, max(0, (t - e["voice_at"] - 1.0) / 2.5)); val = int(s["b_to"] * ease(q))
-            ld.text((cx, y + 252), s["b_prefix"] + f"{val:,}", font=PF(96), fill=GOLD)
+            ld.text((cx, y + 252), s["b_prefix"] + _inr(val), font=PF(96), fill=GOLD)
             if s.get("note"): 
                 for j, ln in enumerate(wrap(s["note"], PF(26, "SemiBold"), w - 88)): ld.text((cx, y + 392 + j * 34), ln, font=PF(26, "SemiBold"), fill=mixc(bg, fg, .8))
         else:
