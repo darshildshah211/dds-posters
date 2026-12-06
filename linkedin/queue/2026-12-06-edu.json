@@ -1,7 +1,0 @@
-{
-  "publish_at": "2026-12-06T11:00:00+05:30",
-  "max_late_hours": 12,
-  "image": "linkedin/2026-12-06-edu.png",
-  "alt": "Poster: Derivatives and Structure. Lot sizes by contract: NSE Nifty 50 is 65 (was 75), NSE Nifty Bank is 30 (was 35), BSE Sensex is 20 for November and December 2026 expiries and 25 from January 2027 expiry onward.",
-  "text": "A lot size is a property of the contract, not of the index name.\n\nNSE revised index derivative lots through circular NSE/FAOP/70616: Nifty 50 moved from 75 to 65 and Nifty Bank from 35 to 30, with the new sizes applying contract by contract as older expiries ran off. Nifty Financial Services moved from 65 to 60 and Nifty Midcap Select from 140 to 120.\n\nBSE has now done the same for Sensex through Notice 20260930-58, dated 30 September 2026. The lot rises from 20 to 25, but only for January 2027 expiry onward. November and December 2026 expiries keep 20, so two lot sizes trade side by side for a while.\n\nOur view: when sizing exposure, margin or P&L per lot, the expiry month matters as much as the index. That is an interpretation, not advice.\n\nFor practitioners: how do you make sure client statements and risk sheets pick the right lot size when two series of the same index trade together?\n\n#Derivatives #IndianMarkets #FnO #Sensex #Nifty\n\nAMFI-registered Mutual Fund Distributor, ARN-359084. Mutual fund investments are subject to market risks; read all scheme related documents carefully. Not investment advice."
-}
