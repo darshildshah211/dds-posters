@@ -2,5 +2,6 @@
   "publish_at": "2026-12-08T18:00:00+05:30",
   "max_late_hours": 6,
   "type": "STORY",
-  "media": "instagram/media/2026-12-08-poll.jpg"
+  "media": "instagram/media/2026-12-08-poll.jpg",
+  "skipped_reason": "10.2h late"
 }
