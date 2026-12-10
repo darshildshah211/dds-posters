@@ -1,0 +1,45 @@
+{
+ "hook": {
+  "text": "Bro, Sharma ji ke bete se compare karna band kar.",
+  "voice": "Bro, Sharma ji ke bete se compare karna band kar."
+ },
+ "items": [
+  {
+   "who": "future",
+   "text": "Phir Sharma ji ke bete ki nayi car dekh raha tha na?",
+   "voice": "Phir Sharma ji ke bete ki nayi car dekh raha tha na?"
+  },
+  {
+   "who": "me",
+   "text": "Haan yaar, uska sab set hai."
+  },
+  {
+   "who": "future",
+   "text": "Uska goal, uski family, uska budget dekha? Sirf car dikhi.",
+   "voice": "Uska goal, uski family, uska budget dekha? Sirf car dikhi."
+  },
+  {
+   "who": "me",
+   "text": "Hmm... nahi dekha."
+  },
+  {
+   "who": "future",
+   "text": "Seriously. Apne last year se compare kar. Ek habit pichle saal se behtar hui?",
+   "voice": "Seriously. Apne last year se compare kar. Ek habit pichle saal se behtar hui?"
+  },
+  {
+   "who": "future",
+   "text": "Wahi teri race hai. Baaki sab bas filter hai.",
+   "voice": "Wahi teri race hai. Baaki sab bas filter hai."
+  }
+ ],
+ "end": {
+  "text": "Pichle saal se is saal, teri ek chhoti win kaunsi? Comment kar. Us dost ko bhej jo compare karta rehta hai.",
+  "button": "SAVE · SHARE · COMMENT",
+  "voice": "Pichle saal se is saal, teri ek chhoti win kaunsi? Comment kar. Us dost ko bhej jo compare karta rehta hai."
+ },
+ "silent": true,
+ "typing": 0.35,
+ "gap": 0.1,
+ "bpm": 104
+}
