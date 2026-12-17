@@ -1,6 +1,8 @@
 """Render a 10-second animated infographic (1080x1350, 30 fps, H.264) for an X post.
 
-    python3 scripts/x_video.py SPEC.json OUT.mp4 [--stills DIR]
+    python3 scripts/x_video.py SPEC.json OUT.mp4 [--stills DIR] [--no-music]
+
+By default an original background track from scripts/x_music.py is mixed in (royalty-free).
 
 SPEC (all figures must already be verified - this script only draws them):
 {
@@ -26,6 +28,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ig_gen as g  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
@@ -175,6 +178,23 @@ def main():
     tmp = out + ".part.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
                     "-i", f"{work}/list.txt", "-c", "copy", "-movflags", "+faststart", tmp], check=True)
+    if "--no-music" not in sys.argv:
+        import wave
+        import x_music
+        wav = out + ".bed.wav"
+        data = x_music.render(S1 + S2 + S3)
+        with wave.open(wav, "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(x_music.SR)
+            w.writeframes(data.tobytes())
+        tmp2 = out + ".music.part.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", wav, "-map", "0:v",
+                        "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest",
+                        "-movflags", "+faststart", tmp2], check=True)
+        os.remove(tmp)
+        os.remove(wav)
+        tmp = tmp2
     os.replace(tmp, out)
     for p in parts:
         os.remove(p)
