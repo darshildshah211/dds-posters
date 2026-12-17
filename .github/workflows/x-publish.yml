@@ -17,7 +17,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+      X_CLIENT_ID: QW53T1VQMy1LX0xuVGpSLTlQMUY6MTpjaQ   # public app id (not a secret)
       X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
       X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
       GH_TOKEN: ${{ secrets.GH_PAT }}
