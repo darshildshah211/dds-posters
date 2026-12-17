@@ -60,9 +60,23 @@ def weighted_len(text):
     return n
 
 
+def check_can_save():
+    """Make sure GH_PAT can write repo secrets BEFORE using the X refresh token: X cancels the
+    old refresh token on use, so a new one that can't be saved would lose the login."""
+    if not os.environ.get("GH_TOKEN"):
+        raise AuthError("GH_PAT secret missing - cannot save the rotated X login")
+    repo = os.environ.get("GITHUB_REPOSITORY", "darshildshah211/dds-posters")
+    r = subprocess.run(["gh", "api", f"repos/{repo}/actions/secrets/public-key", "--jq", ".key_id"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise AuthError("GH_PAT does not work (" + (r.stderr.strip().splitlines() or ["?"])[0][:120] +
+                        "). Fix GH_PAT first; the X login was NOT used, so it is still valid.")
+
+
 def refresh_access_token(keys):
     """Swap the stored refresh token for a 2-hour access token, and save the new
     refresh token (X invalidates the old one) back into the GitHub secret."""
+    check_can_save()
     body = urllib.parse.urlencode({"grant_type": "refresh_token",
                                    "refresh_token": keys["X_REFRESH_TOKEN"],
                                    "client_id": keys["X_CLIENT_ID"]}).encode()
