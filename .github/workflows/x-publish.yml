@@ -1,0 +1,41 @@
+name: X publisher
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: "Only test the X login (posts nothing)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: x-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+      X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+      X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ secrets.GH_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test login only
+        if: ${{ inputs.check_only }}
+        run: python3 scripts/x_publish.py --check
+      - name: Publish due posts
+        if: ${{ !inputs.check_only }}
+        run: python3 scripts/x_publish.py
+      - name: Save results
+        if: ${{ always() && !inputs.check_only }}
+        run: |
+          git config user.name "dds-publisher"
+          git config user.email "actions@users.noreply.github.com"
+          git add x/queue
+          if ! git diff --cached --quiet; then
+            git commit -m "X publisher: update queue"
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
+          fi
