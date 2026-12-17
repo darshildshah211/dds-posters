@@ -20,7 +20,7 @@ import urllib.request
 import webbrowser
 
 REDIRECT = "http://127.0.0.1:8765/callback"
-SCOPES = "tweet.read tweet.write users.read offline.access"
+SCOPES = "tweet.read tweet.write users.read media.write offline.access"
 result = {}
 
 

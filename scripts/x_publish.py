@@ -14,6 +14,8 @@ Queue file (x/queue/<name>.json):
    "approved": true,                              # REQUIRED - set only after Darshil says "approved"
    "text": "single post text ..."}                # or:
    "thread": ["post 1", "post 2", ...]            # posted as a reply chain
+   "image": "x/media/2026-12-18-sip.png",         # optional infographic (PNG/JPG, < 5 MB),
+   "alt": "short description for screen readers"  # attached to the first post
 
 Files without "approved": true are never posted.
 After posting, the file moves to x/queue/done/ (with the post ids added).
@@ -120,6 +122,11 @@ def parts_of(item):
 
 def validate(item):
     errs = []
+    if item.get("image"):
+        if not os.path.isfile(item["image"]):
+            errs.append(f"image not found: {item['image']}")
+        elif os.path.getsize(item["image"]) > 5 * 1024 * 1024:
+            errs.append("image is over 5 MB")
     if item.get("approved") is not True:
         errs.append('not approved (needs "approved": true)')
     for i, t in enumerate(parts_of(item), 1):
@@ -129,10 +136,47 @@ def validate(item):
     return errs
 
 
+def upload_image(access, path, alt=""):
+    """X API v2 media upload (needs the media.write scope). Returns the media id."""
+    import mimetypes
+    ctype = mimetypes.guess_type(path)[0] or "image/png"
+    boundary = "----dds" + os.urandom(8).hex()
+    with open(path, "rb") as fh:
+        blob = fh.read()
+    parts = []
+    for name, value in (("media_category", "tweet_image"), ("media_type", ctype)):
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="media"; filename="{os.path.basename(path)}"\r\n'
+                 f'Content-Type: {ctype}\r\n\r\n'.encode() + blob + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    req = urllib.request.Request(API + "/media/upload", data=b"".join(parts), method="POST", headers={
+        "Authorization": "Bearer " + access,
+        "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            res = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode(errors="replace")[:500]
+        if e.code in (401, 403):
+            raise AuthError(f"media upload HTTP {e.code}: {msg}")
+        raise RuntimeError(f"media upload HTTP {e.code}: {msg}")
+    media_id = res["data"]["id"]
+    if alt:
+        try:
+            call("POST", API + "/media/metadata", access,
+                 {"id": media_id, "metadata": {"alt_text": {"text": alt[:1000]}}})
+        except Exception as e:  # alt text is nice-to-have; never block the post
+            print(f"alt text not set: {e}")
+    return media_id
+
+
 def publish(access, item):
     ids, reply_to = [], None
+    media_id = upload_image(access, item["image"], item.get("alt", "")) if item.get("image") else None
     for t in parts_of(item):
         body = {"text": t}
+        if media_id and not ids:
+            body["media"] = {"media_ids": [media_id]}
         if reply_to:
             body["reply"] = {"in_reply_to_tweet_id": reply_to}
         res = call("POST", API + "/tweets", access, body)
@@ -185,7 +229,8 @@ def main():
     if dry:
         for f, item in due:
             for i, t in enumerate(parts_of(item), 1):
-                print(f"WOULD POST {f} [{i}] ({weighted_len(t)} chars)\n{t}\n")
+                img = f" + image {item['image']}" if item.get("image") and i == 1 else ""
+                print(f"WOULD POST {f} [{i}] ({weighted_len(t)} chars){img}\n{t}\n")
         return 0
 
     if missing:
