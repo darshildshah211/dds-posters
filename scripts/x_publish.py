@@ -109,7 +109,7 @@ def call(method, url, access_token, body=None):
 
 def load_keys():
     names = ["X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"]
-    keys = {n: os.environ.get(n, "") for n in names}
+    keys = {n: "".join(os.environ.get(n, "").split()) for n in names}  # drop stray spaces/newlines
     missing = [n for n, v in keys.items() if not v]
     if not os.environ.get("GH_TOKEN"):
         missing.append("GH_PAT")
@@ -269,10 +269,12 @@ def main():
         if missing:
             print("Missing GitHub secrets: " + ", ".join(missing))
             return 1
+        # lengths only (never values) to spot a swapped or mis-pasted secret
+        print("Secret lengths: " + ", ".join(f"{n}={len(v)}" for n, v in keys.items()))
         try:
             me = call("GET", API + "/users/me", refresh_access_token(keys))["data"]
         except AuthError as e:
-            print("X rejected the login. Run scripts/x_auth.py again and update X_REFRESH_TOKEN. " + str(e))
+            print("X rejected the login. Check the X secrets (see lengths above) or run the X login again. " + str(e))
             return 2
         print(f"X login works. Connected as: @{me['username']} ({me['name']})")
         return 0
