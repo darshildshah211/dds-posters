@@ -1,0 +1,36 @@
+{
+ "hook": {
+  "text": "Bro, family group ka 'pakka tip' forward mat kar.",
+  "voice": "Bro, family group ka 'pakka tip' forward mat kar."
+ },
+ "items": [
+  {
+   "who": "future",
+   "text": "Phir koi 'pakka tip' forward aaya? Seriously?",
+   "voice": "Phir koi 'pakka tip' forward aaya? Seriously?"
+  },
+  {
+   "who": "me",
+   "text": "Haan yaar, bola sabko pata hai, jaldi kar."
+  },
+  {
+   "who": "future",
+   "text": "Jaldi wale forward se door reh. Plan = goal, time frame, review date. Bas.",
+   "voice": "Jaldi wale forward se door reh. Plan = goal, time frame, review date. Bas."
+  },
+  {
+   "who": "future",
+   "text": "Aur tip ke bajaye sawaal pooch: yeh kisne bheja, kyun bheja, mere goal se kya lena-dena?",
+   "voice": "Aur tip ke bajaye sawaal pooch: yeh kisne bheja, kyun bheja, mere goal se kya lena-dena?"
+  }
+ ],
+ "end": {
+  "text": "Family group ka sabse ajeeb forward kaunsa tha? Comment kar. Us dost ko bhej jo har forward pe bharosa kar leta hai.",
+  "button": "SAVE · SHARE · COMMENT",
+  "voice": "Family group ka sabse ajeeb forward kaunsa tha? Comment kar. Us dost ko bhej jo har forward pe bharosa kar leta hai."
+ },
+ "silent": true,
+ "typing": 0.35,
+ "gap": 0.1,
+ "bpm": 104
+}
