@@ -14,8 +14,9 @@ Queue file (x/queue/<name>.json):
    "approved": true,                              # REQUIRED - set only after Darshil says "approved"
    "text": "single post text ..."}                # or:
    "thread": ["post 1", "post 2", ...]            # posted as a reply chain
-   "image": "x/media/2026-12-18-sip.png",         # optional infographic (PNG/JPG, < 5 MB),
-   "alt": "short description for screen readers"  # attached to the first post
+   "image": "x/media/2026-12-18-sip.png",         # optional infographic (PNG/JPG, < 5 MB), or
+   "video": "x/media/2026-12-18-x.mp4",           # optional short MP4 (H.264, < 15 MB)
+   "alt": "short description for screen readers"  # media attaches to the first post
 
 Files without "approved": true are never posted.
 After posting, the file moves to x/queue/done/ (with the post ids added).
@@ -30,6 +31,7 @@ import os
 import subprocess
 import shutil
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -122,6 +124,11 @@ def parts_of(item):
 
 def validate(item):
     errs = []
+    if item.get("video"):
+        if not os.path.isfile(item["video"]):
+            errs.append(f"video not found: {item['video']}")
+        elif os.path.getsize(item["video"]) > 15 * 1024 * 1024:
+            errs.append("video is over 15 MB")
     if item.get("image"):
         if not os.path.isfile(item["image"]):
             errs.append(f"image not found: {item['image']}")
@@ -170,9 +177,78 @@ def upload_image(access, path, alt=""):
     return media_id
 
 
+def _multipart(fields, file_field=None, filename=None, blob=None, ctype=None):
+    boundary = "----dds" + os.urandom(8).hex()
+    parts = [f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+             for k, v in fields]
+    if file_field:
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{file_field}"; filename="{filename}"\r\n'
+                     f'Content-Type: {ctype}\r\n\r\n'.encode() + blob + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    return b"".join(parts), f"multipart/form-data; boundary={boundary}"
+
+
+def _raw(method, url, access, data=None, ctype=None, timeout=120):
+    h = {"Authorization": "Bearer " + access}
+    if ctype:
+        h["Content-Type"] = ctype
+    req = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode(errors="replace")[:500]
+        if e.code in (401, 403):
+            raise AuthError(f"{url} HTTP {e.code}: {msg}")
+        raise RuntimeError(f"{method} {url} -> HTTP {e.code}: {msg}")
+
+
+def upload_video(access, path, alt=""):
+    """X API v2 chunked upload: initialize -> append -> finalize -> wait for processing."""
+    size = os.path.getsize(path)
+    init = _raw("POST", API + "/media/upload/initialize", access,
+                json.dumps({"media_type": "video/mp4", "total_bytes": size,
+                            "media_category": "tweet_video"}).encode(), "application/json")
+    media_id = init["data"]["id"]
+    chunk = 4 * 1024 * 1024
+    with open(path, "rb") as fh:
+        idx = 0
+        while True:
+            blob = fh.read(chunk)
+            if not blob:
+                break
+            body, ct = _multipart([("segment_index", idx)], "media", os.path.basename(path), blob,
+                                  "application/octet-stream")
+            _raw("POST", f"{API}/media/upload/{media_id}/append", access, body, ct)
+            idx += 1
+    fin = _raw("POST", f"{API}/media/upload/{media_id}/finalize", access, b"", None)
+    info = (fin.get("data") or {}).get("processing_info")
+    waited = 0
+    while info and info.get("state") in ("pending", "in_progress") and waited < 300:
+        wait = int(info.get("check_after_secs", 5))
+        time.sleep(wait)
+        waited += wait
+        st = _raw("GET", f"{API}/media/upload?command=STATUS&media_id={media_id}", access)
+        info = (st.get("data") or {}).get("processing_info")
+    if info and info.get("state") == "failed":
+        raise RuntimeError(f"video processing failed: {info}")
+    if alt:
+        try:
+            call("POST", API + "/media/metadata", access,
+                 {"id": media_id, "metadata": {"alt_text": {"text": alt[:1000]}}})
+        except Exception as e:
+            print(f"alt text not set: {e}")
+    return media_id
+
+
 def publish(access, item):
     ids, reply_to = [], None
-    media_id = upload_image(access, item["image"], item.get("alt", "")) if item.get("image") else None
+    media_id = None
+    if item.get("video"):
+        media_id = upload_video(access, item["video"], item.get("alt", ""))
+    elif item.get("image"):
+        media_id = upload_image(access, item["image"], item.get("alt", ""))
     for t in parts_of(item):
         body = {"text": t}
         if media_id and not ids:
@@ -229,7 +305,8 @@ def main():
     if dry:
         for f, item in due:
             for i, t in enumerate(parts_of(item), 1):
-                img = f" + image {item['image']}" if item.get("image") and i == 1 else ""
+                med = item.get("video") or item.get("image")
+                img = f" + {med}" if med and i == 1 else ""
                 print(f"WOULD POST {f} [{i}] ({weighted_len(t)} chars){img}\n{t}\n")
         return 0
 

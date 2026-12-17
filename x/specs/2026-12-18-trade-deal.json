@@ -1,0 +1,37 @@
+{
+  "kicker": "Trending · India–US trade deal",
+  "title": "Deal announced. Fine print pending.",
+  "sub": "Talks “substantially concluded” on 14 Dec 2026, at the G20 in Miami. Not yet signed or in force.",
+  "bars": {
+    "title": "US tariff on Indian goods",
+    "items": [
+      [
+        "Without a deal (USTR proposal)",
+        25,
+        "Source: USTR proposal, Nov 2026"
+      ],
+      [
+        "With the deal (proposed cap)",
+        17,
+        "Not in the joint statement; final rate still open"
+      ],
+      [
+        "In force today (Section 301)",
+        10,
+        "Applies to most Indian exports"
+      ]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Nifty 50 · 15 Dec 2026",
+    "value": "25,900.60",
+    "note": "Crossed 26,000 intraday, closed −0.12%"
+  },
+  "watch": [
+    "Final product-wise tariff schedule",
+    "Legal review and signing of the text"
+  ],
+  "takeaway": "The Nifty opened higher on the headline, then gave it back.",
+  "sources": "Sources: USTR, Ministry of Commerce, NSE. Figures as of 15 Dec 2026."
+}
