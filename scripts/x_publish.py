@@ -1,8 +1,12 @@
 """Publish due X (Twitter) posts from x/queue/*.json using X's official API v2.
 
 Run by GitHub Actions every 15 minutes. Uses only the Python standard library.
-Login = OAuth 1.0a user keys stored as GitHub secrets (never in this repo):
-  X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET
+Login = OAuth 2.0 (X no longer offers OAuth 1.0a keys to new apps). GitHub secrets:
+  X_CLIENT_ID, X_CLIENT_SECRET   - from the app in console.x.com
+  X_REFRESH_TOKEN                - from running scripts/x_auth.py once on your computer
+  GH_PAT                         - fine-grained GitHub token (this repo, Secrets: read & write)
+X rotates the refresh token on every use, so each run saves the new one back into
+the X_REFRESH_TOKEN secret with the GitHub CLI.
 
 Queue file (x/queue/<name>.json):
   {"publish_at": "2026-12-18T08:15:00+05:30",   # when to publish (ISO, with offset)
@@ -14,19 +18,16 @@ Queue file (x/queue/<name>.json):
 Files without "approved": true are never posted.
 After posting, the file moves to x/queue/done/ (with the post ids added).
 Too-late files move to x/queue/skipped/.
-Exit code 2 = keys rejected (GitHub then emails the owner).
+Exit code 2 = login rejected (GitHub then emails the owner).
 """
 import base64
 import datetime as dt
 import glob
-import hashlib
-import hmac
 import json
 import os
-import secrets
+import subprocess
 import shutil
 import sys
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -55,32 +56,37 @@ def weighted_len(text):
     return n
 
 
-def _pct(s):
-    return urllib.parse.quote(str(s), safe="~-._")
+def refresh_access_token(keys):
+    """Swap the stored refresh token for a 2-hour access token, and save the new
+    refresh token (X invalidates the old one) back into the GitHub secret."""
+    body = urllib.parse.urlencode({"grant_type": "refresh_token",
+                                   "refresh_token": keys["X_REFRESH_TOKEN"],
+                                   "client_id": keys["X_CLIENT_ID"]}).encode()
+    basic = base64.b64encode(f"{keys['X_CLIENT_ID']}:{keys['X_CLIENT_SECRET']}".encode()).decode()
+    req = urllib.request.Request("https://api.x.com/2/oauth2/token", data=body, headers={
+        "Authorization": "Basic " + basic, "Content-Type": "application/x-www-form-urlencoded"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            tok = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise AuthError(f"refresh failed HTTP {e.code}: {e.read().decode(errors='replace')[:300]}")
+    print("::add-mask::" + tok["access_token"])
+    if tok.get("refresh_token"):
+        print("::add-mask::" + tok["refresh_token"])
+        save_refresh_token(tok["refresh_token"])
+    return tok["access_token"]
 
 
-def oauth_header(method, url, keys):
-    p = {
-        "oauth_consumer_key": keys["X_API_KEY"],
-        "oauth_nonce": secrets.token_hex(16),
-        "oauth_signature_method": "HMAC-SHA1",
-        "oauth_timestamp": str(int(time.time())),
-        "oauth_token": keys["X_ACCESS_TOKEN"],
-        "oauth_version": "1.0",
-    }
-    base_url, _, query = url.partition("?")
-    all_params = dict(p)
-    all_params.update(dict(urllib.parse.parse_qsl(query)))
-    param_str = "&".join(f"{_pct(k)}={_pct(v)}" for k, v in sorted(all_params.items()))
-    base = "&".join([method.upper(), _pct(base_url), _pct(param_str)])
-    key = _pct(keys["X_API_SECRET"]) + "&" + _pct(keys["X_ACCESS_SECRET"])
-    p["oauth_signature"] = base64.b64encode(
-        hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
-    return "OAuth " + ", ".join(f'{_pct(k)}="{_pct(v)}"' for k, v in sorted(p.items()))
+def save_refresh_token(token):
+    if not os.environ.get("GH_TOKEN"):
+        raise RuntimeError("GH_PAT secret missing - cannot save the rotated X refresh token")
+    repo = os.environ.get("GITHUB_REPOSITORY", "darshildshah211/dds-posters")
+    subprocess.run(["gh", "secret", "set", "X_REFRESH_TOKEN", "--repo", repo, "--body", token],
+                   check=True, stdout=subprocess.DEVNULL)
 
 
-def call(method, url, keys, body=None):
-    h = {"Authorization": oauth_header(method, url, keys)}
+def call(method, url, access_token, body=None):
+    h = {"Authorization": "Bearer " + access_token}
     data = None
     if body is not None:
         data = json.dumps(body).encode()
@@ -98,9 +104,11 @@ def call(method, url, keys, body=None):
 
 
 def load_keys():
-    names = ["X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET"]
+    names = ["X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"]
     keys = {n: os.environ.get(n, "") for n in names}
     missing = [n for n, v in keys.items() if not v]
+    if not os.environ.get("GH_TOKEN"):
+        missing.append("GH_PAT")
     return keys, missing
 
 
@@ -121,13 +129,13 @@ def validate(item):
     return errs
 
 
-def publish(keys, item):
+def publish(access, item):
     ids, reply_to = [], None
     for t in parts_of(item):
         body = {"text": t}
         if reply_to:
             body["reply"] = {"in_reply_to_tweet_id": reply_to}
-        res = call("POST", API + "/tweets", keys, body)
+        res = call("POST", API + "/tweets", access, body)
         reply_to = res["data"]["id"]
         ids.append(reply_to)
     return ids
@@ -142,9 +150,9 @@ def main():
             print("Missing GitHub secrets: " + ", ".join(missing))
             return 1
         try:
-            me = call("GET", API + "/users/me", keys)["data"]
+            me = call("GET", API + "/users/me", refresh_access_token(keys))["data"]
         except AuthError as e:
-            print("X rejected the keys. Regenerate them in the X Developer Console. " + str(e))
+            print("X rejected the login. Run scripts/x_auth.py again and update X_REFRESH_TOKEN. " + str(e))
             return 2
         print(f"X login works. Connected as: @{me['username']} ({me['name']})")
         return 0
@@ -184,10 +192,16 @@ def main():
         print("Missing GitHub secrets: " + ", ".join(missing))
         return 1
 
+    try:
+        access = refresh_access_token(keys)
+    except AuthError as e:
+        print("X login failed - run scripts/x_auth.py again. " + str(e))
+        return 2
+
     rc = 0
     for f, item in due:
         try:
-            ids = publish(keys, item)
+            ids = publish(access, item)
         except AuthError as e:
             print("X rejected the keys while posting: " + str(e))
             return 2
