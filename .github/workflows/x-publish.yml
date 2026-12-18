@@ -2,6 +2,9 @@ name: X publisher
 on:
   schedule:
     - cron: "*/15 * * * *"
+  push:
+    branches: [main]
+    paths: ["x/queue/*.json"]
   workflow_dispatch:
     inputs:
       check_only:
@@ -16,6 +19,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 330
     env:
       X_CLIENT_ID: QW53T1VQMy1LX0xuVGpSLTlQMUY6MTpjaQ   # public app id (not a secret)
       X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
@@ -28,7 +32,7 @@ jobs:
         run: python3 scripts/x_publish.py --check
       - name: Publish due posts
         if: ${{ !inputs.check_only }}
-        run: python3 scripts/x_publish.py
+        run: python3 scripts/x_publish.py --wait
       - name: Save results
         if: ${{ always() && !inputs.check_only }}
         run: |

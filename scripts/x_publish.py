@@ -293,6 +293,22 @@ def main():
         print(f"X login works. Connected as: @{me['username']} ({me['name']})")
         return 0
 
+    if "--wait" in sys.argv:
+        # GitHub's 15-minute timer is unreliable (it can skip hours), so a push of a queue file
+        # starts this job straight away and it waits here until the earliest post is due.
+        soonest = None
+        for f in glob.glob(f"{QDIR}/*.json"):
+            it = json.load(open(f, encoding="utf-8"))
+            w = dt.datetime.fromisoformat(it["publish_at"])
+            w = w if w.tzinfo else w.replace(tzinfo=IST)
+            if it.get("approved") is True and (soonest is None or w < soonest):
+                soonest = w
+        if soonest:
+            secs = (soonest - dt.datetime.now(dt.timezone.utc)).total_seconds()
+            if 0 < secs <= 5 * 3600:
+                print(f"Waiting {secs/60:.0f} min until {soonest.astimezone(IST):%d %b %H:%M} IST...", flush=True)
+                time.sleep(secs + 5)
+
     now = dt.datetime.now(dt.timezone.utc)
     due = []
     for f in sorted(glob.glob(f"{QDIR}/*.json")):
