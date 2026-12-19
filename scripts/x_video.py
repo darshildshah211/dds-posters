@@ -101,7 +101,8 @@ def scene2(spec, f, n):
         if p > 0:
             d.rectangle([M, by, M + int(wfull * p), by + 70], fill=g.BLACK)
             shown = val * p
-            txt = (f"{shown:.0f}" if float(val).is_integer() else f"{shown:.1f}") + bars.get("unit", "")
+            dec = 0 if float(val).is_integer() else (1 if float(val * 10).is_integer() else 2)
+            txt = f"{shown:.{dec}f}" + bars.get("unit", "")
             tx = M + int(wfull * p) + 18
             d.text((tx, by + 8), txt, font=g.SB(46), fill=g.BLACK)
         if p >= 0.98:

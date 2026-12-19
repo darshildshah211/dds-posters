@@ -1,0 +1,25 @@
+{
+  "kicker": "Trending · Central banks, Dec 2026",
+  "title": "Three central banks. Three hikes.",
+  "sub": "RBI on 4 Dec, the US Fed on 9 Dec and the Bank of Japan on 18 Dec all raised their policy rates.",
+  "bars": {
+    "title": "Policy rate after the December hike",
+    "items": [
+      ["RBI repo rate (4 Dec)", 6.0, "Up 0.50 pt from 5.50%. Source: RBI"],
+      ["US Fed, top of range (9 Dec)", 4.25, "Range 4.00-4.25%, up 0.25 pt. Source: Federal Reserve"],
+      ["Bank of Japan (18 Dec)", 1.5, "Up from around 1.25%, 7-2 vote. Source: BOJ"]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Nifty 50 · 18 Dec 2026",
+    "value": "25,728.55",
+    "note": "Closed +0.27% on the day of the BOJ hike"
+  },
+  "watch": [
+    "21 Dec: BOJ's new rate takes effect",
+    "3-5 Feb 2027: RBI's next MPC meeting"
+  ],
+  "takeaway": "All three raised rates between 4 and 18 Dec.",
+  "sources": "Sources: RBI, Federal Reserve, Bank of Japan, NSE. As of 18 Dec 2026."
+}
