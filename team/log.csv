@@ -29,3 +29,6 @@ date,slot,format,topic,hook_or_question
 2026-12-20,question,story_question,One money lesson learnt at home this year,"Is saal ka ek money lesson, jo aapne ghar mein seekha?"
 2026-12-20,desk,story_quote,"Desk note: year-end, revisit old goals page first","Saal ke aakhri hafte mein naya plan nahi, purane goals ka ek page dekho."
 2026-12-20,plancheck,story_quote,Plan-check: which of last year's goals is still mine,pichhle saal ke goals mein se kaunsa ab bhi mera goal hai?
+2026-12-22,feed,feed_checklist,Habit: list recurring auto-debits (illustrative 5 x Rs199 arithmetic),"Bro, ek chhoti auto-debit bhi saal bhar mein bada number ban jaati hai. / Aapki sabse bhooli hui subscription kaunsi thi?"
+2026-12-22,story,story_poll,Habit: do you keep a list of subscriptions,A: Haan list hai / B: Ginti nahi hai
+2026-12-22,skipped,website_video,Owner-supplied website launch video not queued: on-screen 'carefully managed' / 'wealth plan' and no ARN/disclaimer on frames,
