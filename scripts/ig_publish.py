@@ -50,7 +50,8 @@ def publish(token, item):
     if kind == "POST":
         p = {"image_url": url, "caption": item.get("caption", "")}
     elif kind == "STORY":
-        p = {"image_url": url, "media_type": "STORIES"}
+        key = "video_url" if item["media"].lower().endswith(".mp4") else "image_url"
+        p = {key: url, "media_type": "STORIES"}
     elif kind == "REEL":
         p = {"video_url": url, "media_type": "REELS", "caption": item.get("caption", "")}
     else:
