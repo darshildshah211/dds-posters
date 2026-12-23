@@ -1,0 +1,42 @@
+{
+  "kicker": "Trending · Oil & India, 22 Dec 2026",
+  "title": "Oil jumps 3.6% as tanker attacks widen",
+  "sub": "Brent settled at $93.90 on 22 Dec, up from $90.61, as attacks on tankers in the Middle East spread.",
+  "bars": {
+    "title": "22 Dec 2026: size of the day's move",
+    "items": [
+      [
+        "Brent crude: UP",
+        3.6,
+        "Settled $93.90 a barrel (ICE Feb futures). Source: Rigzone wire"
+      ],
+      [
+        "Sensex: DOWN",
+        0.5,
+        "Closed 82,831.56. Source: BSE via Reuters"
+      ],
+      [
+        "Nifty 50: DOWN",
+        0.4,
+        "Closed 25,465.20. Source: NSE via Reuters"
+      ],
+      [
+        "Rupee vs US dollar: WEAKER",
+        0.4,
+        "Closed 92.79 per $, 39 paise weaker. Source: Reuters"
+      ]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Brent near India's close · 22 Dec",
+    "value": "$91.7",
+    "note": "Most of the $3.29 rise came after India's close"
+  },
+  "watch": [
+    "23 Dec, 7 pm IST: US PCE inflation and Q3 GDP",
+    "Open: whether tanker attacks spread further"
+  ],
+  "takeaway": "The oil move is clear. How long it lasts is not.",
+  "sources": "Sources: Reuters, NSE, BSE, US BEA, Rigzone. As of 22 Dec 2026 settlement."
+}
