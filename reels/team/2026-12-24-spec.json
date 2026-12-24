@@ -1,0 +1,45 @@
+{
+ "hook": {
+  "text": "Bro, ghar ka ek mahine ka kharcha, exact number pata hai?",
+  "voice": "Bro, ghar ka ek mahine ka kharcha, exact number pata hai?"
+ },
+ "items": [
+  {
+   "who": "future",
+   "text": "Seedha sawaal: exact number pata hai ya andaaza?",
+   "voice": "Seedha sawaal: exact number pata hai ya andaaza?"
+  },
+  {
+   "who": "me",
+   "text": "Umm... andaaza hi hai, bro.",
+   "voice": "Umm... andaaza hi hai, bro."
+  },
+  {
+   "who": "future",
+   "stat": {
+    "a_label": "ILLUSTRATION: EK MAHINE KA KHARCHA",
+    "a_value": "₹30,000",
+    "b_label": "ILLUSTRATION: 3 MAHINE KA KHARCHA",
+    "b_to": 90000,
+    "b_prefix": "₹",
+    "note": "Illustration: ₹30,000 per month maan kar, 3 se multiply. Target nahi, sirf maths."
+   },
+   "text": "",
+   "voice": "Ek mahina, teen mahine."
+  },
+  {
+   "who": "future",
+   "text": "Number pata ho, toh baaki baatein aasaan ho jaati hain.",
+   "voice": "Number pata ho, toh baaki baatein aasaan ho jaati hain."
+  }
+ ],
+ "end": {
+  "text": "Tera kharcha andaaza hai ya exact? Comment kar: A andaaza / B exact. Dost ko bhej.",
+  "button": "SAVE · SHARE · COMMENT",
+  "voice": "Tera kharcha andaaza hai ya exact? Comment kar: A andaaza / B exact. Dost ko bhej."
+ },
+ "silent": true,
+ "typing": 0.35,
+ "gap": 0.1,
+ "bpm": 104
+}
