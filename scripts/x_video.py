@@ -104,7 +104,11 @@ def scene2(spec, f, n):
             dec = 0 if float(val).is_integer() else (1 if float(val * 10).is_integer() else 2)
             txt = f"{shown:.{dec}f}" + bars.get("unit", "")
             tx = M + int(wfull * p) + 18
-            d.text((tx, by + 8), txt, font=g.SB(46), fill=g.BLACK)
+            tw = d.textlength(txt, font=g.SB(46))
+            if tx + tw > W - M - 8:  # no room right of the bar: draw inside it, in white
+                d.text((M + int(wfull * p) - 18 - tw, by + 8), txt, font=g.SB(46), fill=(255, 255, 255))
+            else:
+                d.text((tx, by + 8), txt, font=g.SB(46), fill=g.BLACK)
         if p >= 0.98:
             d.text((M, by + 82), note, font=g.MR(20), fill=g.GREY)
     return img

@@ -1,0 +1,42 @@
+{
+  "kicker": "Trending · US inflation & India, 23 Dec 2026",
+  "title": "US core inflation rises to 3.4%",
+  "sub": "BEA data on 23 Dec: core PCE prices rose 3.4% in the year to November, from 3.3% in October.",
+  "bars": {
+    "title": "US data out 23 Dec, and the Fed's rate",
+    "items": [
+      [
+        "Headline PCE inflation, Nov",
+        3.8,
+        "Year on year. Source: BEA"
+      ],
+      [
+        "Core PCE inflation, Nov",
+        3.4,
+        "Year on year, from 3.3% in Oct. Source: BEA"
+      ],
+      [
+        "US GDP growth, Q3 (annual rate)",
+        4.3,
+        "Third estimate, unchanged. Source: BEA"
+      ],
+      [
+        "Fed funds rate, top of range",
+        4.25,
+        "Raised 0.25 pt on 9 Dec. Source: Federal Reserve"
+      ]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Rupee vs US dollar · 23 Dec close",
+    "value": "92.85",
+    "note": "From 92.79; closed before the US data"
+  },
+  "watch": [
+    "27 Jan 2027: next US Fed decision",
+    "3-5 Feb 2027: RBI's next MPC meeting"
+  ],
+  "takeaway": "US inflation is still well above the Fed's 2% goal.",
+  "sources": "Sources: US BEA, Federal Reserve, RBI, Reuters. As of 23 Dec 2026."
+}
