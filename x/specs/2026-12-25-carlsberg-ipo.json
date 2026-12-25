@@ -1,0 +1,42 @@
+{
+  "kicker": "Trending · IPO listing, 24 Dec 2026",
+  "title": "Carlsberg India lists at a 20% premium",
+  "sub": "Listed 24 Dec at ₹509 on NSE and ₹510 on BSE, vs an issue price of ₹425. The ₹3,672.80 cr IPO was entirely an offer for sale.",
+  "bars": {
+    "title": "IPO subscription, times (final day, 21 Dec)",
+    "items": [
+      [
+        "Qualified institutions (QIB)",
+        178,
+        "Excluding anchor investors"
+      ],
+      [
+        "Non-institutional (NII)",
+        46.57,
+        "Bids above ₹2 lakh"
+      ],
+      [
+        "Retail investors",
+        7.84,
+        "Bids up to ₹2 lakh"
+      ],
+      [
+        "Overall",
+        64.76,
+        "Source: exchange data via press"
+      ]
+    ],
+    "unit": "x"
+  },
+  "stat": {
+    "label": "Carlsberg India · 24 Dec close",
+    "value": "₹503.80",
+    "note": "18.5% above the ₹425 issue price"
+  },
+  "watch": [
+    "28 Dec: NSE, BSE reopen after Christmas",
+    "Next quarterly results: its first as a listed firm"
+  ],
+  "takeaway": "A strong listing is a past fact, not a guide to future returns.",
+  "sources": "Sources: Business Standard, Upstox, India TV. 24 Dec 2026."
+}
