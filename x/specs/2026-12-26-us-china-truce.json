@@ -1,0 +1,37 @@
+{
+  "kicker": "Trending · US–China trade, 24 Dec 2026",
+  "title": "US–China trade truce extended to July 2027",
+  "sub": "US announced it on 23 Dec; China's Commerce Ministry confirmed on 24 Dec. The arrangements now run to 10 Jul 2027 instead of 10 Jan.",
+  "bars": {
+    "title": "24 Dec: US stock indices, day's gain",
+    "items": [
+      [
+        "Dow Jones Industrial Average",
+        0.86,
+        "Closed at 50,539.15. Source: Reuters"
+      ],
+      [
+        "S&P 500",
+        0.71,
+        "Reuters cited trade optimism, megacap gains"
+      ],
+      [
+        "Nasdaq Composite",
+        0.63,
+        "Closed at 25,187.15. Source: Reuters"
+      ]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Nifty 50 · 24 Dec close",
+    "value": "25,280.40",
+    "note": "Down 0.96%, on US inflation and Fed worries"
+  },
+  "watch": [
+    "28 Dec: Indian and US markets reopen",
+    "Chip-export bill: Trump says he'll sign it"
+  ],
+  "takeaway": "The truce is extended. China has vowed countermeasures if the chip curbs go ahead.",
+  "sources": "Sources: China MOFCOM, CNN, Al Jazeera, AP, AFP, Reuters. 23-25 Dec."
+}
