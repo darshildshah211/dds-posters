@@ -1,0 +1,37 @@
+{
+  "kicker": "Trending · FPI flows, year-end 2026",
+  "title": "FPIs sold ₹1.06 lakh cr of Indian stocks in 2026",
+  "sub": "Net equity outflow up to 24 Dec, per depository data (about $11.2 bn). A second straight year of net selling.",
+  "bars": {
+    "title": "FPI net flows into Indian equities (₹ lakh cr)",
+    "items": [
+      [
+        "2025 full year: net SOLD",
+        1.66,
+        "Record annual outflow. Source: PTI; Business Standard: ~₹1.7 trn"
+      ],
+      [
+        "2026, up to 24 Dec: net SOLD",
+        1.06,
+        "About $11.2 bn. Depository data via PTI, UNI"
+      ],
+      [
+        "Dec 2026, up to 24 Dec: net BOUGHT",
+        0.32,
+        "₹31,958 cr. Depository data via PTI"
+      ]
+    ],
+    "unit": ""
+  },
+  "stat": {
+    "label": "Nifty 50 · week to 24 Dec",
+    "value": "-1.74%",
+    "note": "Closed 25,280.40; rupee ended at 92.93 per $"
+  },
+  "watch": [
+    "30 Dec (US): Fed minutes of 8-9 Dec meeting",
+    "Open: does December end as a buying month?"
+  ],
+  "takeaway": "Up to 24 Dec, foreign investors sold less in 2026 than in all of 2025, and bought in December.",
+  "sources": "Sources: PTI, UNI, Business Standard, US Fed, NSE. 24-28 Dec 2026."
+}
