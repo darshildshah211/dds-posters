@@ -1,0 +1,42 @@
+{
+  "kicker": "Trending · Cuba strike & the rupee, 28 Dec 2026",
+  "title": "Rupee's sharpest one-day fall since July",
+  "sub": "The US struck military sites in Havana on 28 Dec and the dollar firmed. The rupee closed near 93.5 per $, a one-month low.",
+  "bars": {
+    "title": "28 Dec 2026: size of the day's move",
+    "items": [
+      [
+        "Rupee vs US dollar: WEAKER",
+        0.6,
+        "Closed 93.495 per $ (Reuters). Provisional: 93.51"
+      ],
+      [
+        "US dollar index: STRONGER",
+        0.3,
+        "About 106.4. Source: Reuters"
+      ],
+      [
+        "Nifty 50: UP",
+        0.44,
+        "Closed 25,390.65, up 110.25 pts. Source: NSE"
+      ],
+      [
+        "Sensex: UP",
+        0.41,
+        "Closed 82,519.08, up 339.88 pts. Source: BSE"
+      ]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Rupee per US dollar · 28 Dec close",
+    "value": "93.50",
+    "note": "Reuters 93.495; provisional close 93.51"
+  },
+  "watch": [
+    "30 Dec (US): Fed minutes of 8-9 Dec meeting",
+    "Open: whether the Cuba tensions escalate"
+  ],
+  "takeaway": "Indian stocks rose on the day. The rupee did not.",
+  "sources": "Sources: Reuters, CNBC-TV18, Al Jazeera, NSE, BSE. 28 Dec 2026."
+}
