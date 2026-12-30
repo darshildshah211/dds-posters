@@ -1,0 +1,42 @@
+{
+  "kicker": "Trending · Indian stocks in 2026, 30 Dec 2026",
+  "title": "Nifty, Sensex on track for first yearly fall since 2015",
+  "sub": "Two sessions left. Nifty is 3.3% and Sensex 3.6% below their 31 Dec 2025 closes. A decade of yearly gains could end.",
+  "bars": {
+    "title": "2026 so far: 31 Dec 2025 to 28 Dec 2026 close",
+    "items": [
+      [
+        "Nifty Pharma: UP",
+        38.8,
+        "22,723.65 to 31,530.60. Sources: NSE data via INDmoney, ANI"
+      ],
+      [
+        "Nifty IT: DOWN",
+        15.9,
+        "37,884.05 to 31,871.55. Sources: NSE data via INDmoney, ANI"
+      ],
+      [
+        "Nifty FMCG: DOWN",
+        14.0,
+        "55,475.65 to 47,714.00. Sources: NSE data via INDmoney, ANI"
+      ],
+      [
+        "Nifty 50: DOWN",
+        2.8,
+        "26,129.60 to 25,390.65. Source: NSE"
+      ]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Nifty 50 · 29 Dec 2026 close",
+    "value": "25,274.85",
+    "note": "−0.46% on the day; −3.3% in 2026 so far"
+  },
+  "watch": [
+    "30 Dec (US): Fed minutes of 8-9 Dec meeting",
+    "31 Dec: last trading session of 2026"
+  ],
+  "takeaway": "Pharma led the sectors in 2026. IT and FMCG lagged.",
+  "sources": "Sources: NSE, BSE, Business Standard, ANI, INDmoney, HDFC Sky. 29 Dec 2026."
+}
