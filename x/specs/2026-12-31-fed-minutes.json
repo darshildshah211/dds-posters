@@ -1,0 +1,42 @@
+{
+  "kicker": "Trending · Fed minutes & India, 31 Dec 2026",
+  "title": "Fed minutes: almost all officials see more hikes",
+  "sub": "Minutes of the 8–9 Dec meeting, released 30 Dec. The Fed raised rates 0.25 pt to 4–4.25%, vote 12–0.",
+  "bars": {
+    "title": "US inflation vs the Fed's 2% goal (%)",
+    "items": [
+      [
+        "Fed funds rate (upper end)",
+        4.25,
+        "Raised 0.25 pt on 9 Dec. Sources: Fed minutes, Yahoo Finance"
+      ],
+      [
+        "US PCE inflation, Oct 2026",
+        3.8,
+        "12-month change. Sources: BEA, Fed minutes"
+      ],
+      [
+        "US core PCE inflation, Oct 2026",
+        3.3,
+        "Excl. food & energy. Sources: BEA, Fed minutes"
+      ],
+      [
+        "Fed's inflation goal",
+        2.0,
+        "Source: Federal Reserve"
+      ]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Nifty 50 · 30 Dec 2026 close",
+    "value": "25,078.65",
+    "note": "−0.78%, before the minutes. US S&P 500: −0.84%"
+  },
+  "watch": [
+    "31 Dec: India's last trading session of 2026",
+    "26–27 Jan 2027: next Fed meeting"
+  ],
+  "takeaway": "A couple of officials said hikes above 0.25 pt could become appropriate.",
+  "sources": "Sources: Fed, BEA, NSE, HDFC Sky, Kotak Neo, Yahoo Finance"
+}
