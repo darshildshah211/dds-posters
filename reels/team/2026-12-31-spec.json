@@ -1,0 +1,50 @@
+{
+ "hook": {
+  "text": "Bro, aaj raat resolution mat bana. Seriously.",
+  "voice": "Bro, aaj raat resolution mat bana. Seriously."
+ },
+ "items": [
+  {
+   "who": "future",
+   "text": "Har 1 January ko badi list banata hai. Feb tak kahan hoti hai?",
+   "voice": "Har 1 January ko badi list banata hai. Feb tak kahan hoti hai?"
+  },
+  {
+   "who": "me",
+   "text": "Umm... kisi purani diary mein, bro.",
+   "voice": "Umm... kisi purani diary mein, bro."
+  },
+  {
+   "who": "future",
+   "text": "Isliye list chhod. Hafte mein sirf 10 minute: apna kharcha aur apne goals ka ek page.",
+   "voice": "Isliye list chhod. Hafte mein sirf 10 minute: apna kharcha aur apne goals ka ek page."
+  },
+  {
+   "who": "future",
+   "stat": {
+    "a_label": "ILLUSTRATION: HAFTE MEIN 10 MINUTE",
+    "a_value": "10 min x 52 hafte",
+    "b_label": "SAAL BHAR MEIN KUL MINUTE",
+    "b_to": 520,
+    "b_prefix": "",
+    "note": "Example: har hafte 10 minute maan kar. Forecast nahi, sirf maths."
+   },
+   "text": "",
+   "voice": "Ek chhoti maths."
+  },
+  {
+   "who": "future",
+   "text": "Chhota, repeat hone wala. Wahi tera asli resolution hai.",
+   "voice": "Chhota, repeat hone wala. Wahi tera asli resolution hai."
+  }
+ ],
+ "end": {
+  "text": "Tera 10 minute ka slot kaunsa hoga? Comment kar: A subah / B raat. Dost ko bhej.",
+  "button": "SAVE · SHARE · COMMENT",
+  "voice": "Tera 10 minute ka slot kaunsa hoga? Comment kar: A subah / B raat. Dost ko bhej."
+ },
+ "silent": true,
+ "typing": 0.35,
+ "gap": 0.1,
+ "bpm": 104
+}
