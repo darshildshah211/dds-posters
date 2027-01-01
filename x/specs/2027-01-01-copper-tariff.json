@@ -1,0 +1,32 @@
+{
+  "kicker": "Trending · US copper tariff & India, 1 Jan 2027",
+  "title": "US copper tariff starts today",
+  "sub": "Trump signed a Section 232 proclamation on 30 Dec: 15% on refined copper and copper alloy imports from 1 Jan 2027.",
+  "bars": {
+    "title": "US tariff on refined copper imports (%)",
+    "items": [
+      [
+        "From 1 Jan 2027",
+        15,
+        "In force today. Sources: White House fact sheet, Reuters"
+      ],
+      [
+        "From 1 Jan 2028",
+        30,
+        "Scheduled step-up. Sources: White House, Reuters"
+      ]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Nifty 50 · 31 Dec 2026 close",
+    "value": "25,309.90",
+    "note": "+0.92%. Metal stocks led the gains"
+  },
+  "watch": [
+    "Soon: US to propose more copper items",
+    "1 Jan 2028: rate scheduled to double to 30%"
+  ],
+  "takeaway": "MCX copper touched ₹1,218.65/kg on 31 Dec, up 6% from the previous close.",
+  "sources": "Sources: White House, Reuters, NSE, Business Standard, Business Today"
+}
