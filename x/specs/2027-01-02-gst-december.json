@@ -1,0 +1,42 @@
+{
+  "kicker": "Trending · India GST data, 1 Jan 2027",
+  "title": "GST collections up 24% in December",
+  "sub": "Provisional government data, released 1 Jan 2027: gross GST ₹2,16,363 crore vs ₹1,74,550 crore in Dec 2025.",
+  "bars": {
+    "title": "Dec 2026 vs Dec 2025, growth (%)",
+    "items": [
+      [
+        "Import-linked GST (₹71,887 cr)",
+        38.3,
+        "Sources: govt data via PTI, Business Today"
+      ],
+      [
+        "Domestic GST (₹1,44,476 cr)",
+        17.9,
+        "Sources: govt data via PTI, Business Today"
+      ],
+      [
+        "Refunds paid (₹41,795 cr)",
+        44.2,
+        "Sources: govt data via PTI, Business Today"
+      ],
+      [
+        "Net GST (₹1,74,568 cr)",
+        19.9,
+        "Sources: govt data via PTI, Business Today"
+      ]
+    ],
+    "unit": "%"
+  },
+  "stat": {
+    "label": "Nifty 50 · 1 Jan 2027 close",
+    "value": "25,275.50",
+    "note": "-0.14%. Metal, PSU bank stocks lagged"
+  },
+  "watch": [
+    "Early Feb: January GST data",
+    "Crude: Brent topped $90 on 1 Jan"
+  ],
+  "takeaway": "About ₹33 of every ₹100 in gross GST came from imports. Net growth (19.9%) trailed gross (24%) as refunds rose 44.2%.",
+  "sources": "Sources: Govt data via PTI, Business Today, Outlook Money"
+}
